@@ -33,7 +33,7 @@
   <dialog id="confirm-dialog"><form method="dialog"><h2>Подтверждение</h2><p id="confirm-text"></p><div class="actions"><button value="cancel" autofocus>Отмена</button><button value="accept" class="primary">Подтвердить</button></div></form></dialog>
   <div id="toast" role="status" hidden></div><noscript>Для расчётов включите JavaScript в браузере.</noscript>
   <script id="techcalc-materials" type="application/json">{
-  "version":"1.0.5",
+  "version":"1.0.6",
   "source":"Печатная таблица на фотографии Материалы.jpg. Рукописные примеры не используются как нормативный источник. Требуется утверждение технологом.",
   "materials":[
     {"id":"vk9","name":"ВК-9","air":[1440,1440,15,25,"20 ± 5 °C"],"hold":[120,720,15,35,"25 ± 10 °C"],"oven":[180,180,55,65,"60 ± 5 °C"]},
@@ -59,6 +59,8 @@ const modules=Object.create(null);
 modules["time"]=(()=>{
 // Calendar minutes: UTC is only a storage convention, never a device time zone.
 const DAY=1440;
+const EARLIEST_START=485;
+function normalizeOperationStart(t){return Math.max(t,Math.floor(t/DAY)*DAY+EARLIEST_START);}
 function parseDate(value){
   if(typeof value!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(value))throw Error('Укажите дату и время с точностью до минуты.');
   const [y,m,d,h,n]=value.match(/\d+/g).map(Number);
@@ -87,10 +89,10 @@ function workingSegments(start,end,l){
   }return out;
 }
 
-return {DAY,parseDate,iso,clock,date,stamp,duration,minute,integer,lunchConfig,normalize,workingSegments};
+return {DAY,EARLIEST_START,normalizeOperationStart,parseDate,iso,clock,date,stamp,duration,minute,integer,lunchConfig,normalize,workingSegments};
 })();
 modules["engine"]=(()=>{
-const {integer,parseDate,iso,lunchConfig,normalize,workingSegments,duration}=modules["time"];
+const {integer,parseDate,iso,lunchConfig,normalize,workingSegments,duration,normalizeOperationStart}=modules["time"];
 const AIR_ONLY_IDS=['vgo1','ak113'];
 const MODES={assembly:'Только сборка',mount:'Только монтаж',sequential:'Сборка, затем монтаж',together:'Параллельно · общее начало',independent:'Параллельно · разное начало'};
 const NAMES={assembly:'Сборка',mount:'Монтаж'};
@@ -148,7 +150,8 @@ function materialPlan(op,catalog){
 }
 function operation(op,start,lunch,catalog,key='assembly'){
   if(!Number.isSafeInteger(start))throw Error('Некорректная дата начала.');const l=lunchConfig(lunch),p=materialPlan(op,catalog),events=[];
-  let t=start;const warnings=[...p.warnings];
+  const operationStart=normalizeOperationStart(start);let t=operationStart;const warnings=[...p.warnings];
+  if(operationStart!==start)warnings.push('Начало операции перенесено на 08:05: раньше начинать нельзя. Окончание операции по времени суток не ограничено.');
   if(p.pre){events.push(stage('Выдержка до соединения деталей',t,t+p.pre,'prejoin','К-400','25 ± 10 °C'));t+=p.pre;}
   const workStart=normalize(t,l);if(t!==workStart){events.push(stage('Начало перенесено после обеда',t,workStart,'break'));warnings.push('Начало ручной работы попало на обед и перенесено на его окончание.');}
   let rawEnd=workStart+op.work;
@@ -159,7 +162,7 @@ function operation(op,start,lunch,catalog,key='assembly'){
   const prepStart=workEnd;events.push(stage('Обезжиривание СБС',workEnd,workEnd+30,'sbs','СБС'));t=workEnd+30;
   if(p.p11){events.push(stage('Дополнительная сушка П-11',t,t+40,'p11','П-11','25 ± 10 °C'));t+=40;}
   const dryStart=t;for(const e of p.stages)events.push({...e,start:e.start+t,end:e.end+t});
-  return {key,name:NAMES[key],requestedStart:start,start:p.pre?start:workStart,workStart,workEnd,active,approx:op.work,prepStart,prepEnd:t,dryStart,end:t+p.total,events:events.sort((a,b)=>a.start-b.start||a.end-b.end),warnings,materials:p.materials.map(m=>m.name),p11:p.p11,drying:p.drying};
+  return {key,name:NAMES[key],requestedStart:start,start:p.pre?operationStart:workStart,workStart,workEnd,active,approx:op.work,prepStart,prepEnd:t,dryStart,end:t+p.total,events:events.sort((a,b)=>a.start-b.start||a.end-b.end),warnings,materials:p.materials.map(m=>m.name),p11:p.p11,drying:p.drying};
 }
 // Monotonic integer inverse, verified by the same forward evaluator.
 function inverse(evaluate,deadline,preferred){
@@ -171,9 +174,9 @@ function inverse(evaluate,deadline,preferred){
   const latest=lo,best=end(latest);let a=latest-span,b=latest;
   while(end(a)===best){span*=2;a=latest-span;if(span>10000000)break;}
   while(a+1<b){const m=Math.floor((a+b)/2);if(end(m)<best)a=m;else b=m;}
-  const earliest=b,choice=Number.isSafeInteger(preferred)&&preferred>=earliest&&preferred<=latest?preferred:latest;
+  const earliest=evaluate(b).start??normalizeOperationStart(b),last=evaluate(latest).start??normalizeOperationStart(latest),candidate=Number.isSafeInteger(preferred)?normalizeOperationStart(preferred):null,choice=Number.isSafeInteger(candidate)&&candidate>=earliest&&candidate<=last?candidate:last;
   const result=evaluate(choice);if(result.end>deadline)throw Error('Ошибка проверки обратного расчёта.');
-  return {...result,range:{earliest,latest},slack:deadline-result.end};
+  return {...result,range:{earliest,latest:last},slack:deadline-result.end};
 }
 function calculate(state,catalog){
   if(!Object.hasOwn(MODES,state.mode))throw Error('Выберите тип операций.');
@@ -219,17 +222,18 @@ function switchDirection(state,catalog){
 return {AIR_ONLY_IDS,MODES,NAMES,materialPlan,operation,inverse,calculate,switchDirection};
 })();
 modules["storage"]=(()=>{
-const VERSION='1.0.5';
+const {normalizeOperationStart,parseDate,iso}=modules["time"];
+const VERSION='1.0.6';
 const PREFIX='techcalc.v1.';
 function read(key,fallback,store){try{const raw=(store||globalThis.localStorage).getItem(PREFIX+key);return raw?JSON.parse(raw):fallback;}catch{return fallback;}}
 function write(key,value,store){try{(store||globalThis.localStorage).setItem(PREFIX+key,JSON.stringify(value));return true;}catch{return false;}}
 function defaults(){
   const d=new Date(),date=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
-  const op=()=>({start:date+'T08:00',work:120,actualEnd:'',p11:false,drying:'air',manualDry:0,materials:[]});
-  return {version:VERSION,mode:'sequential',direction:'forward',start:date+'T08:00',deadline:date+'T18:00',gap:10,lunch:{enabled:true,start:'12:00',end:'13:00'},assembly:op(),mount:op(),preferred:{}};
+  const op=()=>({start:date+'T08:05',work:120,actualEnd:'',p11:false,drying:'air',manualDry:0,materials:[]});
+  return {version:VERSION,mode:'sequential',direction:'forward',start:date+'T08:05',deadline:date+'T18:00',gap:10,lunch:{enabled:true,start:'12:00',end:'13:00'},assembly:op(),mount:op(),preferred:{}};
 }
 function example(){const s=defaults();s.start='2026-12-01T08:05';s.deadline='2026-12-04T13:30';s.assembly.work=115;s.assembly.materials=['bf4','ep51','ep0010','ak113'].map(id=>({id,parallel:true}));s.mount.materials=['bf4','gipk'].map(id=>({id,parallel:true}));return s;}
-function restore(value){const d=defaults();if(!value||!/^1\.0\.\d+$/.test(value.version||''))return d;return {...d,...value,version:VERSION,lunch:{...d.lunch,...value.lunch},assembly:{...d.assembly,...value.assembly},mount:{...d.mount,...value.mount}};}
+function restore(value){const d=defaults();if(!value||!/^1\.0\.\d+$/.test(value.version||''))return d;const restored={...d,...value,version:VERSION,lunch:{...d.lunch,...value.lunch},assembly:{...d.assembly,...value.assembly},mount:{...d.mount,...value.mount}};for(const op of [restored,restored.assembly,restored.mount])try{op.start=iso(normalizeOperationStart(parseDate(op.start)));}catch{}return restored;}
 
 return {VERSION,read,write,defaults,example,restore};
 })();
@@ -254,7 +258,7 @@ return {esc,route,journal,tsv,table,allText};
 })();
 modules["app"]=(async ()=>{
 const {calculate,switchDirection,MODES,NAMES,AIR_ONLY_IDS}=modules["engine"];
-const {parseDate,iso,date,clock,stamp,duration}=modules["time"];
+const {parseDate,iso,date,clock,stamp,duration,normalizeOperationStart}=modules["time"];
 const {VERSION,read,write,defaults,example,restore}=modules["storage"];
 const {esc,route,journal,table,tsv,allText}=modules["outputs"];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -269,8 +273,8 @@ const getPath=path=>path.split('.').reduce((o,k)=>o[k],state);
 function toast(text){$('#toast').textContent=text;$('#toast').hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').hidden=true,3500);}
 function ask(message){return new Promise(resolve=>{const d=$('#confirm-dialog');d.returnValue='cancel';$('#confirm-text').textContent=message;d.addEventListener('close',()=>resolve(d.returnValue==='accept'),{once:true});d.showModal();});}
 function saveCurrent(){if(!write('current',state))toast('Не удалось сохранить данные: проверьте свободное место и настройки браузера.');}
-function dt(path,title){const value=getPath(path)||'';return `<div class="date-time"><label>${esc(title)}<input type="date" min="1900-01-01" max="2199-12-31" data-date="${path}" value="${esc(value.slice(0,10))}" required></label><label>Время<input type="time" step="60" data-time="${path}" value="${esc(value.slice(11))}" required></label><button type="button" data-wheel="${path}" title="Прокручиваемый выбор времени" aria-label="Выбрать время каруселью">◷</button></div>`;}
-function renderSettings(){const f=state.direction==='forward';$('#settings').innerHTML=`<div class="card"><div class="section-head"><h2>Параметры расчёта</h2><span class="tag">${f?'От начала':'К сроку'}</span></div><div class="direction-toggle"><button data-direction="forward" class="${f?'selected':''}" aria-pressed="${f}">С начала</button><button data-direction="reverse" class="${!f?'selected':''}" aria-pressed="${!f}">С конца</button></div><div class="field"><label>Тип операций<select data-path="mode">${Object.entries(MODES).map(([v,n])=>`<option value="${v}"${selected(state.mode,v)}>${n}</option>`).join('')}</select></label>${['together','independent'].includes(state.mode)?'<p class="choice-help">Параллельное выполнение выбрано вами. Проверьте, что оно допустимо для ваших модулей.</p>':''}</div>${state.mode!=='independent'||!f?`<div class="field">${dt(f?'start':'deadline',f?'Дата начала':'Требуемая дата готовности')}</div>`:'<p class="choice-help">Укажите дату и время отдельно в каждой операции.</p>'}<button class="switch-btn" id="switch-direction">Поменять направление расчёта</button></div>`;}
+function dt(path,title){const value=getPath(path)||'';return `<div class="date-time"><label>${esc(title)}<input type="date" min="1900-01-01" max="2199-12-31" data-date="${path}" value="${esc(value.slice(0,10))}" required></label><label>Время<input type="time" step="60"${path==='start'||path.endsWith('.start')?' min="08:05"':''} data-time="${path}" value="${esc(value.slice(11))}" required></label><button type="button" data-wheel="${path}" title="Прокручиваемый выбор времени" aria-label="Выбрать время каруселью">◷</button></div>`;}
+function renderSettings(){const f=state.direction==='forward';$('#settings').innerHTML=`<div class="card"><div class="section-head"><h2>Параметры расчёта</h2><span class="tag">${f?'От начала':'К сроку'}</span></div><div class="direction-toggle"><button data-direction="forward" class="${f?'selected':''}" aria-pressed="${f}">С начала</button><button data-direction="reverse" class="${!f?'selected':''}" aria-pressed="${!f}">С конца</button></div><p class="choice-help">Начало операций — не раньше 08:05. Окончание по времени суток не ограничено.</p><div class="field"><label>Тип операций<select data-path="mode">${Object.entries(MODES).map(([v,n])=>`<option value="${v}"${selected(state.mode,v)}>${n}</option>`).join('')}</select></label>${['together','independent'].includes(state.mode)?'<p class="choice-help">Параллельное выполнение выбрано вами. Проверьте, что оно допустимо для ваших модулей.</p>':''}</div>${state.mode!=='independent'||!f?`<div class="field">${dt(f?'start':'deadline',f?'Дата начала':'Требуемая дата готовности')}</div>`:'<p class="choice-help">Укажите дату и время отдельно в каждой операции.</p>'}<button class="switch-btn" id="switch-direction">Поменять направление расчёта</button></div>`;}
 function materialMeta(m,mode){const forcedAir=mode!=='air'&&AIR_ONLY_IDS.includes(m.id),k=mode==='air'||forcedAir?'air':'oven',v=m[k];if(!v)return 'Режим не подтверждён';return `${forcedAir?'Только воздух · ':''}Мин. ${duration(v[0])} · ${v[4]} · норматив ${duration(v[0])}${v[1]!==v[0]?'–'+duration(v[1]):''}${k==='oven'&&m.hold?' + выдержка '+duration(m.hold[0]):''}`;}
 function dryingTitle(op){if(op.drying==='air'||!op.materials.some(m=>AIR_ONLY_IDS.includes(m.id)))return modes[op.drying];return op.materials.some(m=>!['p11',...AIR_ONLY_IDS].includes(m.id))?'Печь + воздух':'Воздух';}
 function renderSelected(k){const op=state[k];return op.materials.map((s,i)=>{const m=catalog.find(m=>m.id===s.id);if(!m)return '';return `<div class="selected-row"><strong>${esc(m.name)}</strong><small class="muted"> · ${esc(materialMeta(m,op.drying))}</small><div class="material-controls"><label class="check"><input type="checkbox" data-parallel="${k}:${m.id}"${checked(s.parallel)}>Параллельно</label><div class="order-buttons"><button data-move="${k}:${i}:-1" aria-label="${esc(m.name)}, раньше"${i===0?' disabled':''}>Раньше</button><button data-move="${k}:${i}:1" aria-label="${esc(m.name)}, позже"${i===op.materials.length-1?' disabled':''}>Позже</button><button data-remove="${k}:${m.id}" aria-label="Убрать ${esc(m.name)}">×</button></div></div></div>`;}).join('');}
@@ -331,18 +335,20 @@ function updateInput(e){const t=e.target,d=t.dataset;
   if(t.id==='reference-search'){renderReference();return;}
   if(!['INPUT','SELECT'].includes(t.tagName))return;
   if(d.path){setPath(d.path,t.type==='checkbox'?t.checked:t.type==='number'?(t.value===''?NaN:Number(t.value)):t.value);state.preferred={};if(['mode'].includes(d.path))renderForm();else recalc();}
-  if(d.date||d.time){const p=d.date||d.time,old=getPath(p)||'',v=d.date?t.value+'T'+(old.slice(11)||'08:00'):(old.slice(0,10)||state.start.slice(0,10))+'T'+t.value;setPath(p,v);state.preferred={};recalc();}
+  if(d.date||d.time){const p=d.date||d.time,old=getPath(p)||'',v=d.date?t.value+'T'+(old.slice(11)||'08:00'):(old.slice(0,10)||state.start.slice(0,10))+'T'+t.value;let value=v;if((p==='start'||p.endsWith('.start'))&&/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(v)){try{value=iso(normalizeOperationStart(parseDate(v)));if(value!==v&&d.time)t.value=value.slice(11);}catch{}}setPath(p,value);state.preferred={};recalc();}
   if(d.hours||d.minutes){const p=d.hours||d.minutes,h=document.querySelector(`[data-hours="${p}"]`),m=document.querySelector(`[data-minutes="${p}"]`),n=h.value===''||m.value===''||Number(m.value)<0||Number(m.value)>59||!h.validity.valid||!m.validity.valid?NaN:Number(h.value)*60+Number(m.value);setPath(p,n);state.preferred={};if(p.endsWith('.work'))delete state[p.split('.')[0]].actualDuration;recalc();}
   if(d.material){const[k,id]=d.material.split(':');state[k].materials=state[k].materials.filter(m=>m.id!==id);if(t.checked)state[k].materials.push({id,parallel:true});state.preferred={};refreshMaterialSelection(k,t);}
   if(d.parallel){const[k,id]=d.parallel.split(':');state[k].materials.find(m=>m.id===id).parallel=t.checked;state.preferred={};recalc();}
-  if(d.preferred){try{const n=parseDate(t.value),o=result.ops.find(o=>o.key===d.preferred);if(n<o.range.earliest||n>o.range.latest)throw Error('Выберите начало внутри допустимого диапазона.');state.preferred[d.preferred]=n;if(state.mode==='together')state.preferred.assembly=n;recalc();}catch(e){toast(e.message);}}
+  if(d.preferred){try{const n=parseDate(t.value),o=result.ops.find(o=>o.key===d.preferred);if(normalizeOperationStart(n)!==n)throw Error('Начало операции можно выбрать не раньше 08:05.');if(n<o.range.earliest||n>o.range.latest)throw Error('Выберите начало внутри допустимого диапазона.');state.preferred[d.preferred]=n;if(state.mode==='together')state.preferred.assembly=n;recalc();}catch(e){toast(e.message);}}
 }
 document.addEventListener('input',e=>{if(e.target.type!=='checkbox'&&e.target.tagName!=='SELECT'&&!e.target.dataset.preferred)updateInput(e);});
 document.addEventListener('change',e=>{if(e.target.type==='checkbox'||e.target.tagName==='SELECT'||e.target.dataset.preferred)updateInput(e);});
 $('#name-form').addEventListener('submit',e=>{e.preventDefault();const n=$('#calculation-name').value.trim();if(n){nameAction?.(n);$('#name-dialog').close();}});$('#name-cancel').onclick=()=>$('#name-dialog').close();
-function openWheel(path){wheelTarget=path;const s=getPath(path)||state.start,h=Number(s.slice(11,13))||0,m=Number(s.slice(14))||0;$('#time-dialog').returnValue='cancel';$('#time-dialog').showModal();for(const[id,count,v]of[['hours',24,h],['minutes',60,m]]){const el=$('#'+id);el.innerHTML=Array.from({length:count*3+2},(_,i)=>`<button type="button" tabindex="-1" data-value="${((i-1)%count+count)%count}">${String(((i-1)%count+count)%count).padStart(2,'0')}</button>`).join('');el.dataset.count=count;el.scrollTop=(count+v)*56;wheelUpdate(el);}}
-function wheelUpdate(el){const count=Number(el.dataset.count),i=Math.round(el.scrollTop/56),v=((i%count)+count)%count;el.setAttribute('aria-valuenow',v);el.dataset.value=v;[...el.children].forEach((b,n)=>b.setAttribute('aria-selected',n===i+1?'true':'false'));}
-for(const id of ['hours','minutes']){const el=$('#'+id);el.addEventListener('scroll',()=>{wheelUpdate(el);clearTimeout(el.timer);el.timer=setTimeout(()=>{const c=Number(el.dataset.count),v=Number(el.dataset.value);if(el.scrollTop<56||el.scrollTop>(c*2-1)*56)el.scrollTop=(c+v)*56;},120);});el.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','Home','End'].includes(e.key)){e.preventDefault();const count=Number(el.dataset.count),v=Number(el.dataset.value),n=e.key==='Home'?0:e.key==='End'?count-1:(v+(e.key==='ArrowDown'?1:-1)+count)%count;el.scrollTop=(count+n)*56;wheelUpdate(el);}});el.addEventListener('click',e=>{const b=e.target.closest('button');if(b){el.scrollTop=(Number(el.dataset.count)+Number(b.dataset.value))*56;wheelUpdate(el);}});}
+const startWheel=()=>wheelTarget==='start'||wheelTarget?.endsWith('.start');
+function buildWheel(el,min,max,value){const count=max-min+1,v=Math.max(min,Math.min(max,value));el.dataset.min=min;el.dataset.count=count;el.setAttribute('aria-valuemin',min);el.setAttribute('aria-valuemax',max);el.innerHTML=Array.from({length:count*3+2},(_,i)=>{const n=min+((i-1)%count+count)%count;return `<button type="button" tabindex="-1" data-value="${n}">${String(n).padStart(2,'0')}</button>`;}).join('');el.scrollTop=(count+v-min)*56;}
+function openWheel(path){wheelTarget=path;const s=getPath(path)||state.start,h=Math.max(startWheel()?8:0,Number(s.slice(11,13))||0),m=Number(s.slice(14))||0;$('#time-dialog').returnValue='cancel';$('#time-dialog').showModal();buildWheel($('#hours'),startWheel()?8:0,23,h);buildWheel($('#minutes'),startWheel()&&h===8?5:0,59,m);wheelUpdate($('#hours'));wheelUpdate($('#minutes'));}
+function wheelUpdate(el){const count=Number(el.dataset.count),min=Number(el.dataset.min),i=Math.round(el.scrollTop/56),v=min+((i%count)+count)%count;el.setAttribute('aria-valuenow',v);el.dataset.value=v;[...el.children].forEach((b,n)=>b.setAttribute('aria-selected',n===i+1?'true':'false'));if(el.id==='hours'){const minutes=$('#minutes'),nextMin=startWheel()&&v===8?5:0;if(Number(minutes.dataset.min)!==nextMin){buildWheel(minutes,nextMin,59,Number(minutes.dataset.value)||0);wheelUpdate(minutes);}}}
+for(const id of ['hours','minutes']){const el=$('#'+id);el.addEventListener('scroll',()=>{wheelUpdate(el);clearTimeout(el.timer);el.timer=setTimeout(()=>{const c=Number(el.dataset.count),v=Number(el.dataset.value),min=Number(el.dataset.min);if(el.scrollTop<56||el.scrollTop>(c*2-1)*56)el.scrollTop=(c+v-min)*56;},120);});el.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','Home','End'].includes(e.key)){e.preventDefault();const count=Number(el.dataset.count),min=Number(el.dataset.min),v=Number(el.dataset.value)-min,n=e.key==='Home'?0:e.key==='End'?count-1:(v+(e.key==='ArrowDown'?1:-1)+count)%count;el.scrollTop=(count+n)*56;wheelUpdate(el);}});el.addEventListener('click',e=>{const b=e.target.closest('button');if(b){el.scrollTop=(Number(el.dataset.count)+Number(b.dataset.value)-Number(el.dataset.min))*56;wheelUpdate(el);}});}
 $('#time-dialog').addEventListener('close',()=>{if($('#time-dialog').returnValue!=='apply'||!wheelTarget)return;const v=String($('#hours').dataset.value).padStart(2,'0')+':'+String($('#minutes').dataset.value).padStart(2,'0'),old=getPath(wheelTarget)||state.start;setPath(wheelTarget,(old.slice(0,10)||state.start.slice(0,10))+'T'+v);state.preferred={};renderForm();});
 document.getElementById('startup-status').hidden=true;const theme=read('theme',null);document.body.dataset.theme=theme||((matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
 $('#version').textContent='v'+VERSION;renderForm();renderReference();renderHistory();navigate(location.hash.slice(1)||'calculator');
