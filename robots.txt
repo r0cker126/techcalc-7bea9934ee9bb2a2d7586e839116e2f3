@@ -1,0 +1,3 @@
+# Pages carry a noindex meta tag. Allow crawling so search engines can read it.
+User-agent: *
+Allow: /

@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#142d52"><meta name="description" content="Калькулятор технологических режимов сборки и монтажа.">
+  <title>TechCalc — технологические режимы</title><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="manifest" href="./manifest.webmanifest"><style>:root{color-scheme:light;--bg:#f4f6fa;--surface:#fff;--ink:#17263d;--muted:#59677c;--line:#dce3ed;--blue:#245ad1;--blue-soft:#edf3ff;--purple:#7351c4;--green:#146a4a;--green-soft:#e9f6ef;--amber:#865300;--amber-soft:#fff5df;--red:#b72c3a;--shadow:0 6px 25px #19344b08;--radius:18px;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55}body[data-theme=dark]{color-scheme:dark;--bg:#101926;--surface:#192637;--ink:#edf2fb;--muted:#b0bed1;--line:#35445a;--blue:#83abff;--blue-soft:#243958;--purple:#c3a6ff;--green:#82dbb4;--green-soft:#1d3c34;--amber:#f5ce85;--amber-soft:#3c321e;--red:#ff9da7;--shadow:none}button,input,select,textarea{font:inherit}button{cursor:pointer;min-height:44px;border:1px solid var(--line);border-radius:11px;background:var(--surface);padding:10px 16px;color:var(--ink);font-weight:600;transition:background .12s,border-color .12s}button:hover{border-color:var(--blue)}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.wheel:focus-visible{outline:3px solid var(--blue);outline-offset:3px}input,select,textarea{width:100%;min-width:0;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--surface)}input[type=checkbox]{width:21px;min-height:21px;height:21px;accent-color:var(--blue);flex:none}input[type=number]{font-variant-numeric:tabular-nums}select{appearance:none;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%2374859a' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}label{display:block;font-size:.875rem;font-weight:600;color:var(--muted)}label input,label select{margin-top:7px}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.2;letter-spacing:-.04em;margin-bottom:12px}h2{font-size:1.18rem;line-height:1.35}h3{font-size:1rem}small{font-size:.875rem}.muted{color:var(--muted)}.eyebrow{font-size:.75rem;letter-spacing:.13em;color:var(--muted);font-weight:700;margin-bottom:10px}.topbar{height:88px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1200px)/2));background:var(--surface);gap:12px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-size:1.5rem;font-weight:750;line-height:1.2;letter-spacing:-.04em}.brand small{display:block;font-size:.625rem;letter-spacing:.12em;font-weight:650;margin-top:5px;color:var(--muted)}.brand-icon{display:grid;place-items:center;width:42px;height:46px;border-radius:12px;background:#142d52;color:white;font-size:2rem}.brand-accent{color:var(--blue)}.top-actions{display:flex;align-items:center;gap:12px}.status{font-size:.8rem;color:var(--muted)}.icon-btn{font-size:1.5rem;padding:4px 12px}.navigation{display:flex;gap:6px;max-width:1200px;margin:18px auto 0;padding:0 0 12px;border-bottom:1px solid var(--line)}.navigation button{border:0;background:transparent;color:var(--muted);font-size:.9rem}.navigation button span{margin-right:8px;font-size:1.15rem}.navigation button[aria-current=page]{background:var(--blue-soft);color:var(--blue)}main{max-width:1200px;margin:0 auto;padding:34px 0 24px}.page-title{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:28px}.quiet{background:transparent;white-space:nowrap}.workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:26px;align-items:start}.form-column,.summary-column{min-width:0}.summary-column{position:sticky;top:24px}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-bottom:18px;box-shadow:var(--shadow)}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.section-head .tag{font-size:.75rem;border-radius:6px;background:var(--blue-soft);color:var(--blue);padding:4px 8px;white-space:nowrap}.field{margin-bottom:20px}.field:last-child{margin-bottom:0}.field-title{font-size:.875rem;color:var(--muted);font-weight:600;margin-bottom:9px}.direction-toggle{display:flex;gap:8px;margin-bottom:20px}.direction-toggle button{flex:1;font-size:.9rem}.selected{background:var(--blue-soft)!important;border-color:var(--blue)!important;color:var(--blue)!important}.primary{background:#245ad1;color:#fff;border-color:#245ad1}.primary:hover{background:#194bb9;border-color:#194bb9}.wide{width:100%}.text-btn{color:var(--blue);border:0;background:transparent;font-size:.875rem}.switch-btn{background:transparent;border:0;padding:0;color:var(--blue);font-size:.875rem;text-align:left}.date-time{display:grid;grid-template-columns:minmax(0,1fr) minmax(95px,.68fr) 44px;gap:8px;align-items:end}.date-time label{min-width:0}.date-time button{padding:10px}.op-card{border-top:3px solid var(--blue)}.op-card.mount{border-top-color:var(--purple)}.op-name{display:flex;align-items:center;gap:10px}.op-symbol{background:var(--blue-soft);color:var(--blue);border-radius:10px;width:36px;height:36px;display:grid;place-items:center}.mount .op-symbol{color:var(--purple);background:var(--bg)}.pills{display:flex;gap:7px;flex-wrap:wrap}.pills button{padding:8px 12px;font-size:.875rem;flex:1;white-space:nowrap}.segmented{display:flex;gap:8px}.segmented button{flex:1;font-size:.9rem;min-width:0;padding:10px 7px}.segmented button small{display:block;font-weight:400;font-size:.75rem}.choice-help{font-size:.875rem;color:var(--muted);margin:10px 0}.inline-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.check{display:flex;align-items:center;gap:9px;font-size:.875rem;cursor:pointer;margin:12px 0;color:var(--ink)}.check input{margin:0}.material-picker{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}summary{cursor:pointer;min-height:44px;align-content:center;font-weight:650}summary::marker{color:var(--muted)}.material-list{margin-top:12px;max-height:460px;overflow:auto;overscroll-behavior:contain}.material-row{padding:14px 0;border-bottom:1px solid var(--line)}.material-row:last-child{border-bottom:0}.material-top{display:flex;align-items:start;gap:10px;justify-content:space-between}.material-select{display:flex;align-items:start;gap:10px;color:var(--ink);max-width:100%;overflow-wrap:anywhere}.material-select input{margin-top:3px}.material-meta{font-size:.8rem;color:var(--muted);font-weight:400;margin:5px 0 0 31px}.material-controls{margin:9px 0 0 31px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}.material-controls .check{margin:0}.order-buttons{display:flex;gap:5px}.order-buttons button{font-size:.75rem;min-height:38px;padding:5px 8px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chip{padding:5px 9px;border-radius:7px;background:var(--blue-soft);color:var(--blue);font-size:.8rem}.chip.purple{color:var(--purple);background:var(--bg)}.selected-list{display:grid;gap:8px;margin-top:12px}.selected-row{padding:10px;border:1px solid var(--line);border-radius:10px}.result-card{background:#142d52;color:#fff;border:0}.result-card .eyebrow{color:#b4c9e6}.result-card .result-date{font-size:1.85rem;font-weight:700;letter-spacing:-.03em}.result-card .result-time{font-size:3.3rem;line-height:1.2;letter-spacing:-.04em;font-weight:700}.result-card .total{margin-top:16px;padding-top:16px;border-top:1px solid #ffffff30;color:#d9e6f8;font-size:.875rem}.result-card .primary{margin-top:20px;background:#fff;color:#173c7c;border-color:#fff}.success-label{display:inline-block;background:var(--green-soft);color:var(--green);font-size:.75rem;font-weight:600;padding:5px 9px;border-radius:7px;margin-bottom:16px}.op-result{display:flex;gap:12px;align-items:flex-start;padding:15px 0;border-bottom:1px solid var(--line)}.op-result:last-child{border-bottom:0;padding-bottom:0}.op-result time{font-variant-numeric:tabular-nums}.op-result p{font-size:.875rem;color:var(--muted);margin-top:5px}.op-result .line{height:32px;width:3px;background:var(--blue);border-radius:2px;flex:none;margin-top:6px}.op-result.mount .line{background:var(--purple)}.notice{background:var(--amber-soft);color:var(--amber);padding:16px;border-radius:12px;font-size:.875rem;margin:16px 0}.notice p{margin-top:5px}.local-note{font-size:.8rem;color:var(--muted);padding:2px 6px}.error{background:var(--surface);border:1px solid var(--red);color:var(--red);padding:20px;border-radius:14px;margin-bottom:18px;overflow-wrap:anywhere}.actions{display:flex;flex-wrap:wrap;gap:8px}.document-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}.table-scroll{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;min-width:570px;width:100%;font-size:.875rem}th,td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);vertical-align:top}th{font-weight:600}thead th{background:var(--bg);font-size:.8rem;color:var(--muted)}tbody tr:last-child>*{border-bottom:0}tr>*:last-child{border-right:0}#journal-table{min-width:1150px}#journal-table td{min-width:150px}.timeline{display:grid;gap:0;margin-top:16px}.timeline-event{display:grid;grid-template-columns:185px 1fr;gap:18px;padding:13px 0;border-top:1px solid var(--line);font-size:.875rem}.timeline-event time{font-variant-numeric:tabular-nums;color:var(--muted)}.timeline-event small{display:block;color:var(--muted)}.range-card{padding:14px;margin:12px 0;border-radius:10px;background:var(--green-soft)}.range-card input{margin:10px 0}.range-card p{font-size:.875rem}.range-card button{font-size:.875rem}.search-label{max-width:440px;margin-bottom:24px}.reference-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.reference-grid .card{margin:0;padding:20px}.reference-grid h2{margin-bottom:15px}.norm-row{padding:12px 0;border-top:1px solid var(--line);font-size:.875rem}.norm-row strong,.norm-row span{display:block}.norm-row span{color:var(--muted);margin-top:4px}.empty{padding:60px 20px;text-align:center;border:1px dashed var(--line);border-radius:var(--radius);color:var(--muted)}.history-item{display:flex;justify-content:space-between;gap:20px;align-items:center}.history-item h2{overflow-wrap:anywhere}.history-item p{font-size:.875rem;color:var(--muted);margin-top:7px}.danger{color:var(--red)}footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.75rem}dialog{border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);padding:24px;max-width:min(440px,calc(100% - 24px));width:440px;box-shadow:0 20px 70px #0004}dialog::backdrop{background:#07152990}dialog .actions{margin-top:20px;justify-content:flex-end}dialog p{margin:10px 0 18px;font-size:.875rem}dialog textarea{resize:vertical;margin-bottom:16px}dialog input{margin-bottom:12px}.wheels{display:flex;justify-content:center;align-items:center;gap:24px;margin:24px 0;position:relative}.wheel{height:168px;width:90px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;touch-action:pan-y;border-block:1px solid var(--line);border-radius:8px}.wheel::-webkit-scrollbar{display:none}.wheel button{display:block;width:100%;height:56px;scroll-snap-align:center;border:0;background:transparent;border-radius:0;font-size:1.65rem;font-weight:500;min-height:56px;padding:0}.wheel button[aria-selected=true]{color:var(--blue);background:var(--blue-soft);font-weight:700}#toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--surface);border-radius:12px;padding:12px 18px;z-index:10;font-size:.875rem;max-width:calc(100% - 30px);box-shadow:var(--shadow)}.skip{position:absolute;left:10px;top:-100px;background:var(--surface);padding:10px;z-index:20}.skip:focus{top:8px}[hidden]{display:none!important}
+@media(max-width:1250px){main{padding:28px 24px}.navigation{margin-inline:24px}}
+@media(max-width:850px){.workspace{grid-template-columns:minmax(0,1fr) 310px;gap:18px}.card{padding:20px}.reference-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.page-title{align-items:flex-start}.page-title .actions{justify-content:flex-end}}
+@media(max-width:700px){.topbar{height:74px;padding:0 16px}.brand{font-size:1.3rem}.brand small{font-size:.55rem}.brand-icon{width:36px;height:40px}.top-actions{gap:7px}.status{max-width:88px;font-size:.7rem;line-height:1.3}.icon-btn{min-width:40px;min-height:40px}.navigation{position:fixed;bottom:0;left:0;right:0;margin:0;z-index:5;justify-content:space-around;gap:0;background:var(--surface);border-top:1px solid var(--line);border-bottom:0;padding:6px 4px calc(7px + env(safe-area-inset-bottom))}.navigation button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:.65rem;min-width:0;flex:1;padding:5px 2px;border-radius:10px}.navigation button span{font-size:1.35rem;margin:0;line-height:1.2}main{padding:26px 16px 94px}.page-title{display:block;margin-bottom:22px}.page-title>button{margin-top:14px}.page-title .actions{justify-content:flex-start;margin-top:16px}.page-title .muted{font-size:.875rem}.workspace{display:flex;flex-direction:column;gap:0}.form-column,.summary-column{width:100%}.summary-column{position:static}.card{padding:19px;margin-bottom:16px;border-radius:16px}.direction-toggle button{font-size:.8rem;padding:9px 7px}.date-time{grid-template-columns:minmax(0,1fr) minmax(86px,.62fr) 44px}.pills{gap:6px}.pills button{flex:none;padding:8px 11px}.segmented{gap:6px}.segmented button{font-size:.8rem}.result-card .result-time{font-size:3rem}.reference-grid{grid-template-columns:1fr}.document-head{align-items:flex-start}.document-head button{font-size:.75rem;padding:8px 10px}.timeline-event{grid-template-columns:1fr;gap:5px}.history-item{display:block}.history-item .actions{margin-top:18px}footer{margin-top:28px}.local-note{margin-bottom:22px}.table-scroll{border-radius:8px}th,td{padding:10px 12px}.result-date{font-size:1.6rem!important}}
+@media(max-width:350px){main{padding-inline:10px}.topbar{padding-inline:10px}.brand small{letter-spacing:.05em}.status{display:none}.card{padding:15px}.date-time{gap:5px;grid-template-columns:minmax(0,1fr) 88px 40px}.date-time input{padding:10px 6px}.segmented button{padding:8px 4px}.inline-fields{gap:8px}.direction-toggle{gap:5px}.direction-toggle button{font-size:.75rem}h1{font-size:1.65rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media print{@page{size:A4 landscape;margin:12mm}body{background:white!important;color:black!important;font-size:10pt}.topbar,.navigation,.page-title .actions,footer,.document-head button,.skip,#toast,.notice,dialog{display:none!important}main{padding:0;max-width:none}#calculator,#reference,#history{display:none!important}#results{display:block!important}.page-title{margin-bottom:15px}h1{font-size:20pt}.card{padding:10px;margin-bottom:15px;box-shadow:none;border:0;break-inside:avoid}.table-scroll{overflow:visible;border-color:#999}table,#journal-table{min-width:0;font-size:8pt;width:100%}#journal-table td{min-width:0}th,td{padding:6px;border-color:#999}thead th{color:black;background:#eee}details summary{display:none}.print-timeline{display:none}}
+</style>
+</head>
+<body>
+  <a class="skip" href="#content">К содержимому</a>
+  <header class="topbar"><a href="#calculator" class="brand" aria-label="TechCalc, калькулятор"><span class="brand-icon">▦</span><span>Tech<span class="brand-accent">Calc</span><small>ТЕХНОЛОГИЧЕСКИЕ РЕЖИМЫ</small></span></a><div class="top-actions"><span id="offline" class="status" role="status">Офлайн: подготовка</span><button id="theme" class="icon-btn" aria-label="Переключить тему">◐</button></div></header>
+  <nav class="navigation" aria-label="Основные разделы"><button data-page="calculator" aria-current="page"><span>▦</span>Калькулятор</button><button data-page="results"><span>☷</span>Результаты</button><button data-page="reference"><span>▤</span>Справочник</button><button data-page="history"><span>◷</span>История</button></nav>
+  <main id="content"><div id="startup-status" class="notice" role="status">Калькулятор запускается… Если эта надпись не исчезает, загрузка страницы не завершена.</div>
+    <section id="calculator" class="page"><div class="page-title"><div><p class="eyebrow">РАСЧЁТ ТЕХНОЛОГИЧЕСКОГО ЦИКЛА</p><h1>От начала до готовности.</h1><p class="muted">Настройте операции — расписание и документы обновятся автоматически.</p></div><button id="new" class="quiet">Новый расчёт</button></div>
+      <div class="workspace"><div class="form-column"><div id="settings"></div><div id="operations"></div><details class="card settings"><summary>Обед и интервал между операциями</summary><div id="extras"></div></details><div class="local-note">Расчёты и история хранятся только в этом браузере. Синхронизации между устройствами нет.</div></div><aside class="summary-column"><div id="summary" aria-live="polite"></div><div class="notice"><strong>Проверка нормативов</strong><p>Справочник составлен по таблице материалов. Перед производственным использованием режимы должен утвердить ответственный технолог.</p></div><button id="example" class="text-btn">Загрузить контрольный расчёт</button></aside></div>
+    </section>
+    <section id="results" class="page" hidden><div class="page-title"><div><p class="eyebrow">ГОТОВЫЕ ДОКУМЕНТЫ</p><h1>Результаты расчёта</h1><p class="muted">Маршрутка, журнал и подробная хронология.</p></div><div class="actions"><button data-copy="all">Копировать всё</button><button id="print">Печать</button><button id="save" class="primary">Сохранить</button></div></div><div id="documents"></div></section>
+    <section id="reference" class="page" hidden><div class="page-title"><div><p class="eyebrow">НОРМАТИВНЫЕ ДАННЫЕ</p><h1>Справочник материалов</h1><p class="muted">Для расчёта используется нижняя граница диапазона.</p></div></div><label class="search-label">Поиск по названию<input id="reference-search" type="search" placeholder="Например, ЭП-51" autocomplete="off"></label><p class="notice">Источник — печатная таблица материалов. СБС: 30 мин по заданному правилу. Фотографии документов не входят в опубликованную версию.</p><div id="reference-list" class="reference-grid"></div></section>
+    <section id="history" class="page" hidden><div class="page-title"><div><p class="eyebrow">НА ЭТОМ УСТРОЙСТВЕ</p><h1>История расчётов</h1><p class="muted">Сохраняйте варианты, чтобы вернуться к ним позже.</p></div><button id="clear-history" class="danger">Очистить историю</button></div><div id="history-list"></div></section>
+    <footer>TechCalc <span id="version"></span> · Все вычисления выполняются на устройстве</footer>
+  </main>
+  <dialog id="time-dialog"><form method="dialog"><div class="section-head"><h2>Выберите время</h2><button value="cancel" class="icon-btn" aria-label="Закрыть">×</button></div><p class="muted">Прокрутите часы и минуты или используйте клавиши вверх и вниз.</p><div class="wheels"><div id="hours" class="wheel" tabindex="0" role="spinbutton" aria-label="Часы" aria-valuemin="0" aria-valuemax="23"></div><b>:</b><div id="minutes" class="wheel" tabindex="0" role="spinbutton" aria-label="Минуты" aria-valuemin="0" aria-valuemax="59"></div></div><button id="time-apply" value="apply" class="primary wide">Выбрать время</button></form></dialog>
+  <dialog id="copy-dialog"><h2>Скопируйте текст</h2><p>Автоматическое копирование недоступно. Выделите текст и скопируйте вручную.</p><textarea id="copy-text" rows="12" aria-label="Результаты для копирования"></textarea><form method="dialog"><button class="primary">Закрыть</button></form></dialog>
+  <dialog id="name-dialog"><form id="name-form"><h2 id="name-title">Сохранить расчёт</h2><label>Название<input id="calculation-name" maxlength="100" required autocomplete="off"></label><div class="actions"><button type="button" id="name-cancel">Отмена</button><button type="submit" class="primary">Сохранить</button></div></form></dialog>
+  <dialog id="confirm-dialog"><form method="dialog"><h2>Подтверждение</h2><p id="confirm-text"></p><div class="actions"><button value="cancel" autofocus>Отмена</button><button value="accept" class="primary">Подтвердить</button></div></form></dialog>
+  <div id="toast" role="status" hidden></div><noscript>Для расчётов включите JavaScript в браузере.</noscript>
+  <script id="techcalc-materials" type="application/json">{
+  "version":"1.0.2",
+  "source":"Печатная таблица на фотографии Материалы.jpg. Рукописные примеры не используются как нормативный источник. Требуется утверждение технологом.",
+  "materials":[
+    {"id":"vk9","name":"ВК-9","air":[1440,1440,15,25,"20 ± 5 °C"],"hold":[120,720,15,35,"25 ± 10 °C"],"oven":[180,180,55,65,"60 ± 5 °C"]},
+    {"id":"k400","name":"К-400","air":[2880,4320,15,35,"25 ± 10 °C"],"hold":[10,15,15,35,"25 ± 10 °C"],"oven":[240,300,50,70,"60 ± 10 °C"],"prejoin":true,"note":"В печном режиме выдержка 10–15 мин выполняется до соединения деталей, отдельной стадией перед ручной работой. Воздушный вариант требует подтверждения порядка нанесения технологом."},
+    {"id":"ep0010","name":"ЭП-0010","air":[1440,1440,15,35,"25 ± 10 °C"],"hold":[60,60,15,35,"25 ± 10 °C"],"oven":[420,420,65,70,"65–70 °C"]},
+    {"id":"bf4","name":"БФ-4","air":[1440,1500,15,35,"25 ± 10 °C"],"hold":[60,60,15,35,"25 ± 10 °C"],"oven":[360,480,60,80,"70 ± 10 °C"]},
+    {"id":"gipk","name":"ГИПК23-12","air":[2880,4320,15,35,"25 ± 10 °C"],"hold":[120,120,15,35,"25 ± 10 °C"],"oven":[420,600,55,75,"65 ± 10 °C"]},
+    {"id":"ezk6","name":"ЭЗК-6","air":[2880,2880,15,35,"25 ± 10 °C"],"hold":[120,120,15,35,"25 ± 10 °C"],"oven":[360,360,50,70,"60 ± 10 °C"]},
+    {"id":"vgo1","name":"ВГО-1","air":[1440,2880,15,35,"25 ± 10 °C"],"set":10,"note":"Схватывание — 10 мин. Готовность рассчитывается по достижению максимальной прочности: минимум 24 ч, норматив 24–48 ч."},
+    {"id":"ak113","name":"АК-113","air":[120,150,18,28,"23 ± 5 °C"]},
+    {"id":"ep51","name":"ЭП-51","air":[180,210,15,35,"25 ± 10 °C"],"hold":[30,30,15,35,"25 ± 10 °C"],"oven":[90,120,55,75,"65 ± 10 °C"],"note":"Только воздух: минимум 3 часа. 1 час 30 минут относится исключительно к печной стадии."},
+    {"id":"urD1","name":"УР-231 (ДГУ), первый слой","hold":[30,60,18,28,"23 ± 5 °C"],"oven":[480,540,60,70,"65 ± 5 °C"]},
+    {"id":"urDn","name":"УР-231 (ДГУ), последующие слои","hold":[30,60,18,28,"23 ± 5 °C"],"oven":[180,300,60,70,"65 ± 5 °C"]},
+    {"id":"urDl","name":"УР-231 (ДГУ), последний слой","hold":[30,60,18,28,"23 ± 5 °C"],"oven":[480,540,60,70,"65 ± 5 °C"]},
+    {"id":"urA1","name":"УР-231 (АТ-1), первый и последующие слои","hold":[30,30,18,28,"23 ± 5 °C"],"oven":[30,30,60,70,"65 ± 5 °C"]},
+    {"id":"urAl","name":"УР-231 (АТ-1), последний слой","hold":[30,30,18,28,"23 ± 5 °C"],"oven":[210,240,60,70,"65 ± 5 °C"]},
+    {"id":"p11","name":"П-11","air":[40,40,15,35,"25 ± 10 °C"],"preparation":true,"note":"Учитывается один раз в подготовке СБС + П-11; отдельная основная сушка не добавляется."}
+  ]
+}
+</script>
+<script>(()=>{
+const modules=Object.create(null);
+modules["time"]=(()=>{
+// Calendar minutes: UTC is only a storage convention, never a device time zone.
+const DAY=1440;
+function parseDate(value){
+  if(typeof value!=='string'||!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(value))throw Error('Укажите дату и время с точностью до минуты.');
+  const [y,m,d,h,n]=value.match(/\d+/g).map(Number);
+  if(y<1900||y>2199||h>23||n>59)throw Error('Допустимые даты: 1900–2199, время: 00:00–23:59.');
+  const t=Date.UTC(y,m-1,d,h,n);
+  if(new Date(t).toISOString().slice(0,16)!==value)throw Error('Такой календарной даты не существует.');
+  return t/60000;
+}
+function iso(t){if(!Number.isSafeInteger(t))throw Error('Некорректное время.');return new Date(t*60000).toISOString().slice(0,16);}
+const clock=t=>iso(t).slice(11);
+const date=(t,year=false)=>{const s=iso(t);return s.slice(8,10)+'.'+s.slice(5,7)+(year?'.'+s.slice(0,4):'');};
+const stamp=(t,year=true)=>date(t,year)+' '+clock(t);
+function duration(n){const h=Math.floor(n/60),m=n%60;return [h?`${h} ч`:'',m?`${m} мин`:''].filter(Boolean).join(' ')||'0 мин';}
+function minute(s){if(!/^\d\d:\d\d$/.test(s)||Number(s.slice(0,2))>23||Number(s.slice(3))>59)throw Error('Некорректное время обеда.');return Number(s.slice(0,2))*60+Number(s.slice(3));}
+function integer(n,label,max=525600){if(!Number.isSafeInteger(n)||n<0||n>max)throw Error(`${label}: введите целое число от 0 до ${max}.`);return n;}
+function lunchConfig(l){if(!l?.enabled)return null;const a=minute(l.start),b=minute(l.end);if(a>=b)throw Error('Окончание обеда должно быть позже начала в пределах одних суток.');return {a,b};}
+function normalize(t,l){if(!l)return t;const d=Math.floor(t/DAY)*DAY,p=t-d;return p>=l.a&&p<l.b?d+l.b:t;}
+function workingSegments(start,end,l){
+  if(end<start)throw Error('Окончание ручной работы раньше её начала.');
+  if(!l)return end>start?[{start,end}]:[];
+  const out=[];let cursor=start;
+  while(cursor<end){const day=Math.floor(cursor/DAY)*DAY,a=day+l.a,b=day+l.b;
+    if(cursor<a){const e=Math.min(a,end);out.push({start:cursor,end:e});cursor=e;}
+    else if(cursor<b)cursor=Math.min(b,end);
+    else {const e=Math.min(day+DAY,end);out.push({start:cursor,end:e});cursor=e;}
+  }return out;
+}
+
+return {DAY,parseDate,iso,clock,date,stamp,duration,minute,integer,lunchConfig,normalize,workingSegments};
+})();
+modules["engine"]=(()=>{
+const {integer,parseDate,iso,lunchConfig,normalize,workingSegments}=modules["time"];
+const MODES={assembly:'Только сборка',mount:'Только монтаж',sequential:'Сборка, затем монтаж',together:'Параллельно · общее начало',independent:'Параллельно · разное начало'};
+const NAMES={assembly:'Сборка',mount:'Монтаж'};
+const signature=s=>JSON.stringify([s.mode,s.gap,s.lunch,s.start,s.deadline,s.assembly,s.mount]);
+const finish=(ops,anchor,f)=>{const start=Math.min(...ops.map(o=>o.start)),end=Math.max(...ops.map(o=>o.end));if(!f&&end>anchor)throw Error('Проверка срока сдачи не пройдена.');return {ops,start,end,total:end-start,slack:f?0:anchor-end,warnings:[...new Set(ops.flatMap(o=>o.warnings))],verified:!f};};
+const stage=(name,start,end,kind,material='',temp='')=>({name,start,end,kind,material,temp});
+function materialPlan(op,catalog){
+  if(!['air','oven','combined'].includes(op.drying))throw Error('Выберите режим сушки.');
+  integer(op.work,'Продолжительность работы');integer(op.manualDry,'Продолжительность сушки');
+  const chosen=op.materials.map(s=>{const m=catalog.find(m=>m.id===s.id);if(!m)throw Error('Материал отсутствует в справочнике.');return {...m,parallel:s.parallel!==false};});
+  if(new Set(chosen.map(m=>m.id)).size!==chosen.length)throw Error('Материал выбран повторно.');
+  const oven=op.drying!=='air',list=chosen.filter(m=>!m.preparation).map(m=>({...m,cycle:oven&&m.id!=='vgo1'?'oven':'air'}));
+  for(const m of list)if(m.cycle==='oven'?(!m.oven||!m.hold):!m.air)throw Error(`${m.name}: режим «${m.cycle==='oven'?'Печь':'Воздух'}» не подтверждён справочником. Выберите другой режим.`);
+  const warnings=[];
+  const compatible=(g,m)=>(m.cycle==='oven'?['hold','oven']:['air']).every(k=>{
+    const all=[...g,m].filter(v=>!(k==='hold'&&v.prejoin));
+    return !all.length||Math.max(...all.map(x=>x[k][2]))<=Math.min(...all.map(x=>x[k][3]));
+  });
+  const stages=[];
+  function schedule(group,start){let t=start;
+    if(group[0].cycle==='oven'){
+      const holds=group.filter(m=>!m.prejoin),hold=Math.max(0,...holds.map(m=>m.hold[0]));
+      // Stagger minimum holds so all materials enter the oven together;
+      // never lengthen a short hold beyond its documented upper bound.
+      for(const m of holds)stages.push(stage('Воздушная выдержка',t+hold-m.hold[0],t+hold,'hold',m.name,m.hold[4]));
+      t+=hold;
+      const d=Math.max(0,...group.map(m=>m.oven[0]));
+      for(const m of group)stages.push(stage('Печная сушка',t,t+m.oven[0],'oven',m.name,m.oven[4]));
+      t+=d;
+    }else{
+      for(const m of group){stages.push(stage(m.set?'Достижение максимальной прочности':'Воздушная сушка',t,t+m.air[0],'air',m.name,m.air[4]));if(m.set)stages.push(stage('Схватывание (не готовность)',t,t+m.set,'milestone',m.name,m.air[4]));}
+      t+=Math.max(0,...group.map(m=>m.air[0]));
+    }
+    return t;
+  }
+  // Air-only VGO and oven materials use independent parallel lanes.
+  // Within a lane, incompatible temperature groups remain sequential.
+  const laneEnds=[];
+  for(const cycle of ['air','oven']){const groups=[];for(const m of list.filter(m=>m.parallel&&m.cycle===cycle)){let g=groups.find(g=>compatible(g,m));if(!g){g=[];groups.push(g);}g.push(m);}
+    if(groups.length>1)warnings.push('Параллельная группа разделена: температурные диапазоны несовместимы. Группы выполняются последовательно.');
+    let end=0;for(const group of groups)end=schedule(group,end);laneEnds.push(end);
+  }
+  let t=Math.max(0,...laneEnds);
+  for(const m of list.filter(m=>!m.parallel))t=schedule([m],t);
+  if(op.manualDry&&op.manualDry<t)throw Error(`Ручная сушка (${op.manualDry} мин) короче обязательного цикла (${t} мин).`);
+  if(op.manualDry>t){stages.push(stage(list.length?'Дополнительная выдержка по ручному вводу':'Сушка по ручному вводу',t,op.manualDry,'manual','Ненормативный ручной ввод'));t=op.manualDry;warnings.push('Продолжительность по ручному вводу требует технологического подтверждения.');}
+  if(!list.length&&!op.manualDry)warnings.push('Основная сушка не задана: рассчитаны только ручная работа и подготовка.');
+  const hasOven=list.some(m=>m.cycle==='oven'),hasAir=list.some(m=>m.cycle==='air');
+  if(hasOven)warnings.push('Режим «Печь» включает обязательную воздушную выдержку. Температуры приведены по каждому материалу; стандартная шапка их не заменяет.');
+  if(oven&&list.some(m=>m.id==='vgo1'))warnings.push('ВГО-1 сушится только на воздухе при 25 ± 10 °C: минимум 24 часа до максимальной прочности. Остальные материалы рассчитываются по выбранному режиму. Переключатель «Параллельно» определяет совмещение или последовательность циклов.');
+  for(const m of list){if(m.note)warnings.push(m.note);if(m.prejoin&&m.cycle==='oven')warnings.push('К-400: начало операции включает выдержку перед соединением деталей.');
+    const k=m.cycle,standard=k==='oven'?'65 ± 10 °C':'25 ± 10 °C';if(m[k][4]!==standard)warnings.push(`${m.name}: норматив ${m[k][4]} отличается от стандартного обозначения ${standard}.`);}
+  const drying=hasAir&&hasOven?'combined':hasAir?'air':op.drying;
+  return {stages,total:t,pre:list.some(m=>m.prejoin&&m.cycle==='oven')?10:0,p11:op.p11||chosen.some(m=>m.preparation),materials:list,warnings,drying};
+}
+function operation(op,start,lunch,catalog,key='assembly'){
+  if(!Number.isSafeInteger(start))throw Error('Некорректная дата начала.');const l=lunchConfig(lunch),p=materialPlan(op,catalog),events=[];
+  let t=start;const warnings=[...p.warnings];
+  if(p.pre){events.push(stage('Выдержка до соединения деталей',t,t+p.pre,'prejoin','К-400','25 ± 10 °C'));t+=p.pre;}
+  const workStart=normalize(t,l);if(t!==workStart){events.push(stage('Начало перенесено после обеда',t,workStart,'break'));warnings.push('Начало ручной работы попало на обед и перенесено на его окончание.');}
+  let rawEnd=workStart+op.work;
+  if(op.actualEnd){rawEnd=parseDate(op.actualEnd);if(rawEnd<workStart)throw Error('Фактическое окончание работы раньше начала.');if(normalize(rawEnd,l)!==rawEnd)throw Error('Фактическое окончание попадает на обед. Уточните время или отключите обед.');}
+  const workEnd=normalize(rawEnd,l),segments=workingSegments(workStart,workEnd,l),active=segments.reduce((n,s)=>n+s.end-s.start,0);
+  for(const s of segments)events.push(stage('Ручная работа',s.start,s.end,'work'));
+  if(workEnd!==rawEnd||active!==op.work)warnings.push(`Учтён обед: приблизительно ${op.work} мин; фактическое рабочее время ${active} мин. Дополнительный час к оценке не прибавляется.`);
+  const prepStart=workEnd;events.push(stage('Обезжиривание СБС',workEnd,workEnd+30,'sbs','СБС'));t=workEnd+30;
+  if(p.p11){events.push(stage('Дополнительная сушка П-11',t,t+40,'p11','П-11','25 ± 10 °C'));t+=40;}
+  const dryStart=t;for(const e of p.stages)events.push({...e,start:e.start+t,end:e.end+t});
+  return {key,name:NAMES[key],requestedStart:start,start:p.pre?start:workStart,workStart,workEnd,active,approx:op.work,prepStart,prepEnd:t,dryStart,end:t+p.total,events:events.sort((a,b)=>a.start-b.start||a.end-b.end),warnings,materials:p.materials.map(m=>m.name),p11:p.p11,drying:p.drying};
+}
+// Monotonic integer inverse, verified by the same forward evaluator.
+function inverse(evaluate,deadline,preferred){
+  const end=s=>{try{return evaluate(s).end;}catch(e){if(/Фактическое окончание работы раньше/.test(e.message))return Infinity;throw e;}};
+  let span=1440,lo=deadline-span;
+  while(end(lo)>deadline){span*=2;lo=deadline-span;if(span>10000000)throw Error('Не удалось подобрать начало в допустимом диапазоне.');}
+  let hi=deadline+1;
+  while(lo+1<hi){const mid=Math.floor((lo+hi)/2);if(end(mid)<=deadline)lo=mid;else hi=mid;}
+  const latest=lo,best=end(latest);let a=latest-span,b=latest;
+  while(end(a)===best){span*=2;a=latest-span;if(span>10000000)break;}
+  while(a+1<b){const m=Math.floor((a+b)/2);if(end(m)<best)a=m;else b=m;}
+  const earliest=b,choice=Number.isSafeInteger(preferred)&&preferred>=earliest&&preferred<=latest?preferred:latest;
+  const result=evaluate(choice);if(result.end>deadline)throw Error('Ошибка проверки обратного расчёта.');
+  return {...result,range:{earliest,latest},slack:deadline-result.end};
+}
+function calculate(state,catalog){
+  if(!Object.hasOwn(MODES,state.mode))throw Error('Выберите тип операций.');
+  if(!['forward','reverse'].includes(state.direction))throw Error('Выберите направление расчёта.');
+  integer(state.gap,'Интервал между операциями',10080);lunchConfig(state.lunch);
+  const f=state.direction==='forward';
+  const evalOp=(key,start)=>operation(f?state[key]:{...state[key],actualEnd:'',work:state[key].actualDuration??state[key].work},start,state.lunch,catalog,key);
+  const anchor=parseDate(f?state.start:state.deadline),preferred=state.preferred||{};let ops=[];
+  // An unchanged direction switch keeps even earlier independent completions.
+  if(!f&&state.mode==='independent'&&state.retained?.signature===signature(state)){
+    ops=state.retained.starts.map(([k,start],i)=>inverse(s=>evalOp(k,s),state.retained.ends[i],start));
+    if(ops.every((o,i)=>o.end===state.retained.ends[i]))return finish(ops,anchor,f);
+  }
+  if(state.mode==='assembly'||state.mode==='mount'){const k=state.mode;ops=[f?evalOp(k,anchor):inverse(s=>evalOp(k,s),anchor,preferred[k])];}
+  else if(state.mode==='sequential'){
+    if(f){const a=evalOp('assembly',anchor);ops=[a,evalOp('mount',a.end+state.gap)];}
+    else{
+      const m=inverse(s=>evalOp('mount',s),anchor,preferred.mount);
+      const a=inverse(s=>evalOp('assembly',s),m.start-state.gap,preferred.assembly);
+      // A lunch jump may leave a gap; keep it visible and recheck whole schedule.
+      ops=[a,m];if(m.start-a.end!==state.gap)m.warnings.push(`Переход между операциями увеличен до ${m.start-a.end} мин: более поздняя сборка нарушит ограничение.`);
+    }
+  }else if(state.mode==='independent'){
+    ops=['assembly','mount'].map(k=>f?evalOp(k,parseDate(state[k].start)):inverse(s=>evalOp(k,s),anchor,preferred[k]));
+  }else{
+    if(f)ops=['assembly','mount'].map(k=>evalOp(k,anchor));
+    else{
+      const joint=s=>{const pair=['assembly','mount'].map(k=>evalOp(k,s));return {end:Math.max(...pair.map(o=>o.end)),pair};};
+      const both=inverse(joint,anchor,preferred.assembly);ops=both.pair.map(o=>({...o,range:both.range,slack:anchor-o.end}));
+    }
+  }
+  return finish(ops,anchor,f);
+}
+function switchDirection(state,catalog){
+  const result=calculate(state,catalog),next=structuredClone(state);
+  next.direction=state.direction==='forward'?'reverse':'forward';next.preferred=Object.fromEntries(result.ops.map(o=>[o.key,o.start]));
+  next.start=iso(result.start);next.deadline=iso(result.end);
+  for(const o of result.ops){next[o.key].start=iso(o.start);if(state.direction==='forward'&&state[o.key].actualEnd)next[o.key].actualDuration=o.workEnd-o.workStart;}
+  next.retained={signature:signature(next),starts:result.ops.map(o=>[o.key,o.start]),ends:result.ops.map(o=>o.end)};
+  return next;
+}
+
+return {MODES,NAMES,materialPlan,operation,inverse,calculate,switchDirection};
+})();
+modules["storage"]=(()=>{
+const VERSION='1.0.2';
+const PREFIX='techcalc.v1.';
+function read(key,fallback,store){try{const raw=(store||globalThis.localStorage).getItem(PREFIX+key);return raw?JSON.parse(raw):fallback;}catch{return fallback;}}
+function write(key,value,store){try{(store||globalThis.localStorage).setItem(PREFIX+key,JSON.stringify(value));return true;}catch{return false;}}
+function defaults(){
+  const d=new Date(),date=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+  const op=()=>({start:date+'T08:00',work:120,actualEnd:'',p11:false,drying:'air',manualDry:0,materials:[]});
+  return {version:VERSION,mode:'sequential',direction:'forward',start:date+'T08:00',deadline:date+'T18:00',gap:10,lunch:{enabled:true,start:'12:00',end:'13:00'},assembly:op(),mount:op(),preferred:{}};
+}
+function example(){const s=defaults();s.start='2026-12-01T08:05';s.deadline='2026-12-04T13:30';s.assembly.work=115;s.assembly.materials=['bf4','ep51','ep0010','ak113'].map(id=>({id,parallel:true}));s.mount.materials=['bf4','gipk'].map(id=>({id,parallel:true}));return s;}
+function restore(value){const d=defaults();if(!value||!/^1\.0\.\d+$/.test(value.version||''))return d;return {...d,...value,version:VERSION,lunch:{...d.lunch,...value.lunch},assembly:{...d.assembly,...value.assembly},mount:{...d.mount,...value.mount}};}
+
+return {VERSION,read,write,defaults,example,restore};
+})();
+modules["outputs"]=(()=>{
+const {stamp,date,clock,duration,iso}=modules["time"];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const interval=e=>`${stamp(e.start)} – ${stamp(e.end)}`;
+function route(result){const years=new Set(result.ops.flatMap(o=>[iso(o.start).slice(0,4),iso(o.end).slice(0,4)])).size>1;
+  return {header:['Наименование операции','Начало: дата','Начало: время','Окончание: дата','Окончание: время'],rows:result.ops.map(o=>[o.name,date(o.start,years),clock(o.start),date(o.end,years),clock(o.end)])};}
+function journal(result){return {header:['Операция','Материал','Время сушки (обезжиривание)','Выдержка на воздухе, 25 ± 10 °C','Температура сушки материала','Время начала сушки','Время окончания сушки'],rows:result.ops.map(o=>[
+  o.name,['СБС',...(o.p11?['П-11']:[]),...o.materials].join(', ')||'СБС',
+  o.events.filter(e=>['sbs','p11'].includes(e.kind)).map(e=>`${e.material}: ${interval(e)}`).join('\n'),
+  o.events.filter(e=>['hold','prejoin'].includes(e.kind)).map(e=>`${e.material}: ${interval(e)}; ${e.temp}`).join('\n')||'—',
+  (o.drying==='air'?'Воздух — 25 ± 10 °C':o.drying==='oven'?'Печь — 65 ± 10 °C':'Воздух — 25 ± 10 °C; Печь — 65 ± 10 °C')+'\n'+[...new Set(o.events.filter(e=>['air','hold','oven'].includes(e.kind)).map(e=>`${e.material}: ${e.temp}${e.material==='ВГО-1'?' (только воздух)':''}`))].join('\n'),stamp(o.dryStart),stamp(o.end)
+])};}
+const tsv=t=>[t.header,...t.rows].map(row=>row.map(v=>String(v).replace(/\t/g,' ').replace(/\n/g,'; ')).join('\t')).join('\n');
+function table(t,id,multi=false){return `<div class="table-scroll" tabindex="0" role="region" aria-label="${esc(id)}"><table id="${esc(id)}">${multi?'<thead><tr><th rowspan="2">Наименование операции</th><th colspan="2">Начало операции</th><th colspan="2">Окончание операции</th></tr><tr><th>Дата</th><th>Время</th><th>Дата</th><th>Время</th></tr></thead>':`<thead><tr>${t.header.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead>`}<tbody>${t.rows.map(r=>`<tr>${r.map((v,i)=>`<${i?'td':'th'}>${esc(v).replace(/\n/g,'<br>')}</${i?'td':'th'}>`).join('')}</tr>`).join('')}</tbody></table></div>`;}
+function allText(result){return 'Маршрутка\n'+tsv(route(result))+'\n\nЖурнал режимов\n'+tsv(journal(result))+'\n\nХронология\n'+result.ops.map(o=>o.name+'\n'+o.events.map(e=>`${interval(e)}\t${e.name}\t${e.material}\t${e.temp}`).join('\n')).join('\n\n')+'\n\nОбщая продолжительность: '+duration(result.total)+'\n'+result.warnings.join('\n');}
+
+return {esc,route,journal,tsv,table,allText};
+})();
+modules["app"]=(async ()=>{
+const {calculate,switchDirection,MODES,NAMES}=modules["engine"];
+const {parseDate,iso,date,clock,stamp,duration}=modules["time"];
+const {VERSION,read,write,defaults,example,restore}=modules["storage"];
+const {esc,route,journal,table,tsv,allText}=modules["outputs"];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let state=restore(read('current',null)),result=null,error='',history=read('history',[]),nameAction=null,wheelTarget=null;
+if(!Array.isArray(history))history=[];
+let catalog=[];
+try{const embedded=$('#techcalc-materials');let data;if(embedded)data=JSON.parse(embedded.textContent);else{const r=await fetch(new URL('../data/materials.json',new URL('./js/app.mjs',location.href).href),{signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error();data=await r.json();}if(data.version!==VERSION)throw Error();catalog=data.materials;}catch{$('#summary').innerHTML='<div class="error" role="alert">Не удалось загрузить справочник. Обновите страницу. При повторной ошибке проверьте доступность адреса без VPN.</div>';throw Error('Справочник недоступен');}
+const selected=(a,b)=>a===b?' selected':'',checked=b=>b?' checked':'';
+const modes={air:'Воздух',oven:'Печь',combined:'Воздух + печь'};
+const setPath=(path,value)=>{const a=path.split('.');let o=state;for(const k of a.slice(0,-1))o=o[k];o[a.at(-1)]=value;};
+const getPath=path=>path.split('.').reduce((o,k)=>o[k],state);
+function toast(text){$('#toast').textContent=text;$('#toast').hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').hidden=true,3500);}
+function ask(message){return new Promise(resolve=>{const d=$('#confirm-dialog');d.returnValue='cancel';$('#confirm-text').textContent=message;d.addEventListener('close',()=>resolve(d.returnValue==='accept'),{once:true});d.showModal();});}
+function saveCurrent(){if(!write('current',state))toast('Не удалось сохранить данные: проверьте свободное место и настройки браузера.');}
+function dt(path,title){const value=getPath(path)||'';return `<div class="date-time"><label>${esc(title)}<input type="date" min="1900-01-01" max="2199-12-31" data-date="${path}" value="${esc(value.slice(0,10))}" required></label><label>Время<input type="time" step="60" data-time="${path}" value="${esc(value.slice(11))}" required></label><button type="button" data-wheel="${path}" title="Прокручиваемый выбор времени" aria-label="Выбрать время каруселью">◷</button></div>`;}
+function renderSettings(){const f=state.direction==='forward';$('#settings').innerHTML=`<div class="card"><div class="section-head"><h2>Параметры расчёта</h2><span class="tag">${f?'От начала':'К сроку'}</span></div><div class="direction-toggle"><button data-direction="forward" class="${f?'selected':''}" aria-pressed="${f}">Знаю время начала</button><button data-direction="reverse" class="${!f?'selected':''}" aria-pressed="${!f}">Знаю срок готовности</button></div><div class="field"><label>Тип операций<select data-path="mode">${Object.entries(MODES).map(([v,n])=>`<option value="${v}"${selected(state.mode,v)}>${n}</option>`).join('')}</select></label>${['together','independent'].includes(state.mode)?'<p class="choice-help">Параллельное выполнение выбрано вами. Проверьте, что оно допустимо для ваших модулей.</p>':''}</div>${state.mode!=='independent'||!f?`<div class="field">${dt(f?'start':'deadline',f?'Дата начала':'Требуемая дата готовности')}</div>`:'<p class="choice-help">Укажите дату и время отдельно в каждой операции.</p>'}<button class="switch-btn" id="switch-direction">Поменять направление расчёта</button></div>`;}
+function materialMeta(m,mode){const forcedAir=mode!=='air'&&m.id==='vgo1',k=mode==='air'||forcedAir?'air':'oven',v=m[k];if(!v)return 'Режим не подтверждён';return `${forcedAir?'Только воздух · ':''}Мин. ${duration(v[0])} · ${v[4]} · норматив ${duration(v[0])}${v[1]!==v[0]?'–'+duration(v[1]):''}${k==='oven'&&m.hold?' + выдержка '+duration(m.hold[0]):''}`;}
+function dryingTitle(op){if(op.drying==='air'||!op.materials.some(m=>m.id==='vgo1'))return modes[op.drying];return op.materials.some(m=>!['vgo1','p11'].includes(m.id))?'Печь + воздух для ВГО-1':'Воздух · ВГО-1';}
+function renderSelected(k){const op=state[k];return op.materials.map((s,i)=>{const m=catalog.find(m=>m.id===s.id);if(!m)return '';return `<div class="selected-row"><strong>${esc(m.name)}</strong><small class="muted"> · ${esc(materialMeta(m,op.drying))}</small><div class="material-controls"><label class="check"><input type="checkbox" data-parallel="${k}:${m.id}"${checked(s.parallel)}>Параллельно</label><div class="order-buttons"><button data-move="${k}:${i}:-1" aria-label="${esc(m.name)}, раньше"${i===0?' disabled':''}>Раньше</button><button data-move="${k}:${i}:1" aria-label="${esc(m.name)}, позже"${i===op.materials.length-1?' disabled':''}>Позже</button><button data-remove="${k}:${m.id}" aria-label="Убрать ${esc(m.name)}">×</button></div></div></div>`;}).join('');}
+function opCard(k){const op=state[k];return `<section class="card op-card ${k}" aria-label="${NAMES[k]}"><div class="section-head"><h2 class="op-name"><span class="op-symbol">${k==='assembly'?'▧':'⌘'}</span>${NAMES[k]}</h2><span class="tag">${dryingTitle(op)}</span></div>${state.mode==='independent'&&state.direction==='forward'?`<div class="field">${dt(k+'.start','Дата начала операции')}</div>`:''}<div class="field"><div class="field-title">Приблизительное время ручной работы</div><div class="pills">${[30,60,120,180,240].map(n=>`<button data-work="${k}:${n}" class="${op.work===n?'selected':''}" aria-pressed="${op.work===n}">${duration(n)}</button>`).join('')}<button data-custom="${k}.work">Своё время</button></div><div class="inline-fields"><label>Часы<input type="number" min="0" max="8760" data-hours="${k}.work" value="${Math.floor(op.work/60)}" inputmode="numeric"></label><label>Минуты<input type="number" min="0" max="59" data-minutes="${k}.work" value="${op.work%60}" inputmode="numeric"></label></div>${state.direction==='forward'?`<details class="actual"><summary>Указать фактическое окончание работы</summary><p class="choice-help">Заменяет приблизительную продолжительность для этой операции.</p>${dt(k+'.actualEnd','Дата окончания работы')}<button data-clear-actual="${k}" class="text-btn">Использовать приблизительное время</button></details>`:op.actualEnd?'<p class="choice-help">Для обратного планирования используется длительность ранее выполненной работы. Фактическое время сохранено для прямого расчёта.</p>':''}</div><div class="field"><div class="field-title">Обезжиривание и подготовка</div><div class="segmented"><button data-prep="${k}:false" class="${!op.p11?'selected':''}" aria-pressed="${!op.p11}">СБС<small>30 минут</small></button><button data-prep="${k}:true" class="${op.p11?'selected':''}" aria-pressed="${op.p11}">СБС + П-11<small>1 час 10 минут</small></button></div></div><div class="field"><div class="field-title">Режим сушки</div><div class="segmented">${Object.entries(modes).map(([v,n])=>`<button data-drying="${k}:${v}" class="${op.drying===v?'selected':''}" aria-pressed="${op.drying===v}">${n}<small>${v==='air'?'25 ± 10 °C':v==='oven'?'65 ± 10 °C':'25 ± 10 / 65 ± 10 °C'}</small></button>`).join('')}</div>${op.drying!=='air'?'<p class="choice-help">Обязательная воздушная выдержка включается и в режим «Печь».</p>':''}</div><div class="field"><h3>Материалы <span class="muted">${op.materials.length||''}</span></h3><div class="chips"><span class="chip">СБС · автоматически</span>${op.p11?'<span class="chip">П-11 · подготовка</span>':''}</div><div class="selected-list">${renderSelected(k)}</div><details class="material-picker"><summary>Выбрать материалы</summary><label>Поиск<input type="search" data-search="${k}" placeholder="Название материала" autocomplete="off"></label><div class="material-list" data-list="${k}">${catalog.filter(m=>!m.preparation).map(m=>{const s=op.materials.find(s=>s.id===m.id);return `<div class="material-row" data-name="${esc(m.name.toLowerCase())}"><label class="material-select"><input type="checkbox" data-material="${k}:${m.id}"${checked(s)}><span>${esc(m.name)}</span></label><div class="material-meta">${esc(materialMeta(m,op.drying))}<br>Режимы: ${m.air?'воздух ':''}${m.oven?'· печь · воздух + печь':''}</div></div>`;}).join('')}</div></details><p class="choice-help">Совместимые материалы сушатся параллельно. Последовательные — после общей группы в выбранном порядке.</p></div><details><summary>Задать длительность сушки вручную</summary><p class="choice-help">0 — по нормативам. Ручное время не может сокращать обязательный цикл материалов. Без материалов это ненормативный расчёт.</p><div class="pills">${[30,60,120,180,240,360,720,1440,2880,4320].map(n=>`<button data-manual="${k}:${n}" class="${op.manualDry===n?'selected':''}">${duration(n)}</button>`).join('')}</div><div class="inline-fields"><label>Часы<input type="number" min="0" max="8760" data-hours="${k}.manualDry" value="${Math.floor(op.manualDry/60)}" inputmode="numeric"></label><label>Минуты<input type="number" min="0" max="59" data-minutes="${k}.manualDry" value="${op.manualDry%60}" inputmode="numeric"></label></div><button data-manual="${k}:0" class="text-btn">По нормативам</button></details></section>`;}
+function renderOperations(){const keys=state.mode==='assembly'?['assembly']:state.mode==='mount'?['mount']:['assembly','mount'];$('#operations').innerHTML=keys.map(opCard).join('');}
+function renderExtras(){$('#extras').innerHTML=`<label class="check"><input type="checkbox" data-path="lunch.enabled"${checked(state.lunch.enabled)}>Учитывать обеденный перерыв</label><div class="inline-fields"><label>Начало обеда<input type="time" step="60" data-path="lunch.start" value="${esc(state.lunch.start)}"></label><label>Окончание обеда<input type="time" step="60" data-path="lunch.end" value="${esc(state.lunch.end)}"></label></div><p class="choice-help">Обед корректирует начало и окончание ручной работы. Сушка продолжается без перерыва.</p><label>Интервал между сборкой и монтажом, мин<input type="number" data-path="gap" value="${state.gap}" min="0" max="10080" inputmode="numeric"></label>`;}
+function renderSummary(){if(error){$('#summary').innerHTML=`<div class="error" role="alert"><strong>Проверьте параметры</strong><p>${esc(error)}</p></div>`;return;}const f=state.direction==='forward',t=f?result.end:result.start;
+  $('#summary').innerHTML=`<div class="card result-card"><p class="eyebrow">${f?'МОДУЛЬ БУДЕТ ГОТОВ':'НАЧАЛО РАБОТЫ НЕ ПОЗДНЕЕ'}</p><div class="result-date">${date(t,true)}</div><div class="result-time">${clock(t)}</div><div class="total">Полный цикл · ${duration(result.total)}${result.slack?`<br>Запас до срока: ${duration(result.slack)}`:''}</div><button data-page="results" class="primary wide">Открыть результаты</button></div><div class="card">${!f?'<span class="success-label">Проверено прямым расчётом</span>':''}<h2>Расписание операций</h2>${result.ops.map(o=>`<div class="op-result ${o.key}"><span class="line"></span><div><strong>${o.name}</strong><p>Начало · <time>${stamp(o.start)}</time><br>Готовность · <time>${stamp(o.end)}</time></p></div></div>`).join('')}</div>${result.warnings.length?`<details class="notice"><summary>Примечания к расчёту · ${result.warnings.length}</summary>${result.warnings.map(w=>`<p>${esc(w)}</p>`).join('')}</details>`:''}`;
+}
+function renderDocuments(){if(error){$('#documents').innerHTML=`<div class="error" role="alert">${esc(error)}</div>`;return;}
+  $('#documents').innerHTML=`${result.slack?`<p class="notice">Точного решения для выбранного срока нет. Расписание завершается раньше на ${duration(result.slack)}. Нормативы сушки сохранены.</p>`:''}${result.ops.filter(o=>o.range&&o.range.earliest!==o.range.latest).map(o=>`<div class="card range-card"><h2>${o.name}: допустимое начало</h2><p>Для этого окончания подходит диапазон ${stamp(o.range.earliest)} – ${stamp(o.range.latest)}. Выбрано: ${stamp(o.start)}.</p><label>Выбрать начало<input type="datetime-local" step="60" data-preferred="${o.key}" min="${iso(o.range.earliest)}" max="${iso(o.range.latest)}" value="${iso(o.start)}"></label><button data-latest="${o.key}">Самый поздний вариант</button></div>`).join('')}<article class="card"><div class="document-head"><h2>Маршрутка</h2><button data-copy="route">Копировать маршрутку</button></div>${table(route(result),'route-table',true)}</article><article class="card"><div class="document-head"><h2>Журнал режимов</h2><button data-copy="journal">Копировать журнал</button></div>${table(journal(result),'journal-table')}</article><article class="card print-timeline"><div class="document-head"><h2>Подробная хронология</h2><span class="muted">${duration(result.total)}</span></div>${result.ops.map(o=>`<details open><summary>${o.name} · фактическая ручная работа ${duration(o.active)} / приблизительно ${duration(o.approx)}</summary><div class="timeline">${o.events.map(e=>`<div class="timeline-event"><time>${stamp(e.start)}<br>${stamp(e.end)}</time><div><strong>${esc(e.name)}</strong><small>${[e.material,e.temp,duration(e.end-e.start)].filter(Boolean).map(esc).join(' · ')}</small></div></div>`).join('')}</div></details>`).join('')}</article>${result.warnings.length?`<div class="notice"><strong>Примечания</strong>${result.warnings.map(w=>`<p>${esc(w)}</p>`).join('')}</div>`:''}`;
+}
+function recalc(){try{result=calculate(state,catalog);error='';}catch(e){result=null;error=e.message;}saveCurrent();renderSummary();renderDocuments();}
+function renderForm(){const open=$$('details[open]').map(d=>d.querySelector('summary')?.textContent);renderSettings();renderOperations();renderExtras();for(const d of $$('#calculator details'))if(open.includes(d.querySelector('summary')?.textContent))d.open=true;recalc();}
+function navigate(page){if(!['calculator','results','reference','history'].includes(page))return;$$('.page').forEach(p=>p.hidden=p.id!==page);$$('nav [data-page]').forEach(b=>b.setAttribute('aria-current',b.dataset.page===page?'page':'false'));if(page==='history')renderHistory();location.hash=page;window.scrollTo({top:0,behavior:'instant'});}
+function renderReference(){const q=$('#reference-search').value.toLowerCase().trim();$('#reference-list').innerHTML=catalog.filter(m=>m.name.toLowerCase().includes(q)).map(m=>`<article class="card"><h2>${esc(m.name)}</h2>${[['air','Воздушная сушка'],['hold',m.prejoin?'До соединения деталей':'Воздушная выдержка'],['oven','Печная сушка']].map(([k,n])=>`<div class="norm-row"><strong>${n}</strong>${m[k]?`<span>${duration(m[k][0])}${m[k][0]!==m[k][1]?' – '+duration(m[k][1]):''} · ${esc(m[k][4])}</span>`:'<span>Нет подтверждённых данных</span>'}</div>`).join('')}${m.note?`<p class="notice">${esc(m.note)}</p>`:''}</article>`).join('')||'<p class="empty">Материалы не найдены.</p>';}
+function renderHistory(){$('#history-list').innerHTML=history.length?history.map(h=>`<article class="card history-item"><div><h2>${esc(h.name)}</h2><p>${esc(h.created)} · ${esc(MODES[h.state.mode]||'Расчёт')}</p></div><div class="actions"><button data-history="open:${esc(h.id)}" class="primary">Открыть</button><button data-history="rename:${esc(h.id)}">Название</button><button data-history="duplicate:${esc(h.id)}">Копия</button><button data-history="delete:${esc(h.id)}" class="danger">Удалить</button></div></article>`).join(''):'<div class="empty"><h2>Пока нет сохранённых расчётов</h2><p>Откройте результаты и нажмите «Сохранить».</p></div>';}
+function saveHistory(){if(!write('history',history))toast('История не сохранена: недостаточно места или доступ к хранилищу закрыт.');renderHistory();}
+function nameDialog(title,name,action){$('#name-title').textContent=title;$('#calculation-name').value=name;nameAction=action;$('#name-dialog').showModal();$('#calculation-name').focus();$('#calculation-name').select();}
+async function copy(kind){if(!result){toast('Исправьте параметры расчёта.');return;}const text=kind==='route'?tsv(route(result)):kind==='journal'?tsv(journal(result)):allText(result);try{await navigator.clipboard.writeText(text);toast('Скопировано. Можно вставить в Excel или сообщение.');}catch{$('#copy-text').value=text;$('#copy-dialog').showModal();$('#copy-text').focus();$('#copy-text').select();}}
+function flip(to){if(to===state.direction)return;try{state=switchDirection(state,catalog);renderForm();}catch(e){toast(e.message);}}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.page)navigate(d.page);
+  if(d.copy)copy(d.copy);
+  if(d.direction)flip(d.direction);
+  if(b.id==='switch-direction')flip(state.direction==='forward'?'reverse':'forward');
+  for(const [key,field] of [['work','work'],['manual','manualDry'],['prep','p11'],['drying','drying']])if(d[key]){const [k,v]=d[key].split(':');state[k][field]=key==='prep'?v==='true':['work','manual'].includes(key)?Number(v):v;if(key==='work'){state[k].actualEnd='';delete state[k].actualDuration;}state.preferred={};renderForm();}
+  if(d.custom){const input=document.querySelector(`[data-hours="${d.custom}"]`);input.focus();input.select();}
+  if(d.clearActual){state[d.clearActual].actualEnd='';delete state[d.clearActual].actualDuration;renderForm();}
+  if(d.remove){const[k,id]=d.remove.split(':');state[k].materials=state[k].materials.filter(m=>m.id!==id);renderForm();}
+  if(d.move){const[k,i,step]=d.move.split(':'),a=state[k].materials,j=Number(i)+Number(step);if(j>=0&&j<a.length)[a[Number(i)],a[j]]=[a[j],a[Number(i)]];renderForm();}
+  if(d.latest){const o=result?.ops.find(o=>o.key===d.latest);if(o?.range){state.preferred[d.latest]=o.range.latest;if(state.mode==='together')state.preferred.assembly=o.range.latest;recalc();}}
+  if(d.wheel)openWheel(d.wheel);
+  if(b.id==='example'){if(await ask('Заменить текущие параметры контрольным расчётом? Сохранённая история останется.')){state=example();renderForm();navigate('calculator');toast('Загружен контрольный пример из задания.');}}
+  if(b.id==='new'){if(await ask('Начать новый расчёт? Текущие несохранённые параметры будут заменены.')){state=defaults();renderForm();navigate('calculator');}}
+  if(b.id==='print'){if(error)toast('Сначала исправьте параметры.');else window.print();}
+  if(b.id==='save'){if(error){toast('Сначала исправьте параметры.');return;}nameDialog('Сохранить расчёт','Расчёт '+stamp(result.start),name=>{history.unshift({id:crypto.randomUUID(),name,created:new Date().toLocaleString('ru-RU'),state:structuredClone(state)});saveHistory();toast('Расчёт сохранён на этом устройстве.');});}
+  if(b.id==='theme'){const theme=document.body.dataset.theme==='dark'?'light':'dark';document.body.dataset.theme=theme;write('theme',theme);}
+  if(b.id==='clear-history'&&history.length&&await ask('Удалить все сохранённые расчёты на этом устройстве? Это действие нельзя отменить.')){history=[];saveHistory();}
+  if(d.history){const[action,id]=d.history.split(':'),h=history.find(h=>h.id===id);if(!h)return;if(action==='open'){if(await ask('Открыть сохранённый расчёт вместо текущего?')){state=restore(structuredClone(h.state));renderForm();navigate('calculator');}}if(action==='rename')nameDialog('Переименовать расчёт',h.name,name=>{h.name=name;saveHistory();});if(action==='duplicate'){history.unshift({...structuredClone(h),id:crypto.randomUUID(),name:h.name+' (копия)'});saveHistory();}if(action==='delete'&&await ask(`Удалить «${h.name}»? Это действие нельзя отменить.`)){history=history.filter(x=>x.id!==id);saveHistory();}}
+});
+function updateInput(e){const t=e.target,d=t.dataset;
+  if(d.search){const q=t.value.toLowerCase().trim();document.querySelectorAll(`[data-list="${d.search}"] .material-row`).forEach(r=>r.hidden=!r.dataset.name.includes(q));return;}
+  if(t.id==='reference-search'){renderReference();return;}
+  if(!['INPUT','SELECT'].includes(t.tagName))return;
+  if(d.path){setPath(d.path,t.type==='checkbox'?t.checked:t.type==='number'?(t.value===''?NaN:Number(t.value)):t.value);state.preferred={};if(['mode'].includes(d.path))renderForm();else recalc();}
+  if(d.date||d.time){const p=d.date||d.time,old=getPath(p)||'',v=d.date?t.value+'T'+(old.slice(11)||'08:00'):(old.slice(0,10)||state.start.slice(0,10))+'T'+t.value;setPath(p,v);state.preferred={};recalc();}
+  if(d.hours||d.minutes){const p=d.hours||d.minutes,h=document.querySelector(`[data-hours="${p}"]`),m=document.querySelector(`[data-minutes="${p}"]`),n=h.value===''||m.value===''||Number(m.value)<0||Number(m.value)>59||!h.validity.valid||!m.validity.valid?NaN:Number(h.value)*60+Number(m.value);setPath(p,n);state.preferred={};if(p.endsWith('.work'))delete state[p.split('.')[0]].actualDuration;recalc();}
+  if(d.material){const[k,id]=d.material.split(':');state[k].materials=state[k].materials.filter(m=>m.id!==id);if(t.checked)state[k].materials.push({id,parallel:true});state.preferred={};renderForm();}
+  if(d.parallel){const[k,id]=d.parallel.split(':');state[k].materials.find(m=>m.id===id).parallel=t.checked;state.preferred={};recalc();}
+  if(d.preferred){try{const n=parseDate(t.value),o=result.ops.find(o=>o.key===d.preferred);if(n<o.range.earliest||n>o.range.latest)throw Error('Выберите начало внутри допустимого диапазона.');state.preferred[d.preferred]=n;if(state.mode==='together')state.preferred.assembly=n;recalc();}catch(e){toast(e.message);}}
+}
+document.addEventListener('input',e=>{if(e.target.type!=='checkbox'&&e.target.tagName!=='SELECT'&&!e.target.dataset.preferred)updateInput(e);});
+document.addEventListener('change',e=>{if(e.target.type==='checkbox'||e.target.tagName==='SELECT'||e.target.dataset.preferred)updateInput(e);});
+$('#name-form').addEventListener('submit',e=>{e.preventDefault();const n=$('#calculation-name').value.trim();if(n){nameAction?.(n);$('#name-dialog').close();}});$('#name-cancel').onclick=()=>$('#name-dialog').close();
+function openWheel(path){wheelTarget=path;const s=getPath(path)||state.start,h=Number(s.slice(11,13))||0,m=Number(s.slice(14))||0;$('#time-dialog').returnValue='cancel';$('#time-dialog').showModal();for(const[id,count,v]of[['hours',24,h],['minutes',60,m]]){const el=$('#'+id);el.innerHTML=Array.from({length:count*3+2},(_,i)=>`<button type="button" tabindex="-1" data-value="${((i-1)%count+count)%count}">${String(((i-1)%count+count)%count).padStart(2,'0')}</button>`).join('');el.dataset.count=count;el.scrollTop=(count+v)*56;wheelUpdate(el);}}
+function wheelUpdate(el){const count=Number(el.dataset.count),i=Math.round(el.scrollTop/56),v=((i%count)+count)%count;el.setAttribute('aria-valuenow',v);el.dataset.value=v;[...el.children].forEach((b,n)=>b.setAttribute('aria-selected',n===i+1?'true':'false'));}
+for(const id of ['hours','minutes']){const el=$('#'+id);el.addEventListener('scroll',()=>{wheelUpdate(el);clearTimeout(el.timer);el.timer=setTimeout(()=>{const c=Number(el.dataset.count),v=Number(el.dataset.value);if(el.scrollTop<56||el.scrollTop>(c*2-1)*56)el.scrollTop=(c+v)*56;},120);});el.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','Home','End'].includes(e.key)){e.preventDefault();const count=Number(el.dataset.count),v=Number(el.dataset.value),n=e.key==='Home'?0:e.key==='End'?count-1:(v+(e.key==='ArrowDown'?1:-1)+count)%count;el.scrollTop=(count+n)*56;wheelUpdate(el);}});el.addEventListener('click',e=>{const b=e.target.closest('button');if(b){el.scrollTop=(Number(el.dataset.count)+Number(b.dataset.value))*56;wheelUpdate(el);}});}
+$('#time-dialog').addEventListener('close',()=>{if($('#time-dialog').returnValue!=='apply'||!wheelTarget)return;const v=String($('#hours').dataset.value).padStart(2,'0')+':'+String($('#minutes').dataset.value).padStart(2,'0'),old=getPath(wheelTarget)||state.start;setPath(wheelTarget,(old.slice(0,10)||state.start.slice(0,10))+'T'+v);state.preferred={};renderForm();});
+document.getElementById('startup-status').hidden=true;const theme=read('theme',null);document.body.dataset.theme=theme||((matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
+$('#version').textContent='v'+VERSION;renderForm();renderReference();renderHistory();navigate(location.hash.slice(1)||'calculator');
+window.addEventListener('hashchange',()=>navigate(location.hash.slice(1)));
+if('serviceWorker'in navigator){try{const reg=await navigator.serviceWorker.register('./sw.js');const ready=()=>{$('#offline').textContent=navigator.onLine?'Офлайн готов':'Работает офлайн';};await navigator.serviceWorker.ready;ready();window.addEventListener('online',ready);window.addEventListener('offline',ready);navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='UPDATE_READY')toast('Обновление готово. Закройте вкладки калькулятора и откройте его снова.');});reg.addEventListener('updatefound',()=>{const worker=reg.installing;worker?.addEventListener('statechange',()=>{if(worker.state==='installed'&&navigator.serviceWorker.controller)toast('Новая версия готова. Для обновления закройте все вкладки калькулятора.');});});}catch{$('#offline').textContent='Офлайн не готов';}}else $('#offline').textContent='Офлайн не поддерживается';
+
+return {};
+})();
+modules.app.catch(error=>{console.error(error);const target=document.getElementById("startup-status");if(target){target.textContent="Калькулятор не запустился. Обновите страницу или используйте другой адрес размещения.";target.hidden=false;}});
+})();</script>
+</body></html>
